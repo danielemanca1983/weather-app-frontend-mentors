@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Weather Now</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="logo">
+        <img src="./assets/images/logo.svg" alt="Weather Now Logo">
+      </div>
+      
+      <div class="units-control">
+        <button id="units-btn" class="units-btn" aria-expanded="false" aria-controls="units-menu">
+          <img src="./assets/images/icon-units.svg" alt="" aria-hidden="true">
+          <span>Units</span>
+          <img src="./assets/images/icon-dropdown.svg" class="dropdown-icon" alt="" aria-hidden="true">
+        </button>
+        
+        <div id="units-menu" class="units-menu hidden">
+          <div class="units-section">
+            <h3 class="units-title">Temperature</h3>
+            <div class="units-options">
+              <label class="unit-option">
+                <input type="radio" name="temp-unit" value="celsius" checked>
+                <span class="custom-radio"></span>
+                <span>Celsius (°C)</span>
+              </label>
+              <label class="unit-option">
+                <input type="radio" name="temp-unit" value="fahrenheit">
+                <span class="custom-radio"></span>
+                <span>Fahrenheit (°F)</span>
+              </label>
+            </div>
+          </div>
+          
+          <div class="units-section">
+            <h3 class="units-title">Wind Speed</h3>
+            <div class="units-options">
+              <label class="unit-option">
+                <input type="radio" name="wind-unit" value="kmh" checked>
+                <span class="custom-radio"></span>
+                <span>km/h</span>
+              </label>
+              <label class="unit-option">
+                <input type="radio" name="wind-unit" value="mph">
+                <span class="custom-radio"></span>
+                <span>mph</span>
+              </label>
+            </div>
+          </div>
+          
+          <div class="units-section">
+            <h3 class="units-title">Precipitation</h3>
+            <div class="units-options">
+              <label class="unit-option">
+                <input type="radio" name="precip-unit" value="mm" checked>
+                <span class="custom-radio"></span>
+                <span>Millimeters (mm)</span>
+              </label>
+              <label class="unit-option">
+                <input type="radio" name="precip-unit" value="inch">
+                <span class="custom-radio"></span>
+                <span>Inches (in)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <h1 class="main-title">How's the sky looking today?</h1>
+      
+      <div class="search-container">
+        <form id="search-form" class="search-form">
+          <div class="search-input-wrapper">
+            <img src="./assets/images/icon-search.svg" alt="" class="search-icon" aria-hidden="true">
+            <input type="text" id="search-input" placeholder="Search for a place..." autocomplete="off">
+            <div id="search-dropdown" class="search-dropdown hidden">
+              <!-- Autocomplete results will be injected here -->
+            </div>
+          </div>
+          <button type="submit" class="search-submit">Search</button>
+        </form>
+      </div>
+
+      <div class="dashboard hidden" id="dashboard">
+        <div class="dashboard-left">
+          <div class="current-weather-card">
+            <div class="current-weather-info">
+              <h2 class="location-name" id="location-name">Berlin, Germany</h2>
+              <p class="current-date" id="current-date">Tuesday, Aug 5, 2025</p>
+            </div>
+            <div class="current-weather-temp">
+              <img id="current-icon" src="./assets/images/icon-sunny.webp" alt="Sunny" class="current-icon">
+              <span class="temp-value" id="current-temp">68°</span>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <h3 class="metric-title">Feels Like</h3>
+              <p class="metric-value" id="metric-feels-like">64°</p>
+            </div>
+            <div class="metric-card">
+              <h3 class="metric-title">Humidity</h3>
+              <p class="metric-value" id="metric-humidity">46%</p>
+            </div>
+            <div class="metric-card">
+              <h3 class="metric-title">Wind</h3>
+              <p class="metric-value" id="metric-wind">9 mph</p>
+            </div>
+            <div class="metric-card">
+              <h3 class="metric-title">Precipitation</h3>
+              <p class="metric-value" id="metric-precip">0 in</p>
+            </div>
+          </div>
+
+          <div class="daily-forecast">
+            <h3 class="section-title">Daily forecast</h3>
+            <div class="daily-grid" id="daily-forecast-grid">
+              <!-- Daily forecast items will be injected here -->
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-right">
+          <div class="hourly-forecast-card">
+            <div class="hourly-header">
+              <h3 class="section-title">Hourly forecast</h3>
+              <div class="day-selector">
+                <button id="day-selector-btn" class="day-selector-btn" aria-expanded="false" aria-controls="day-selector-menu">
+                  <span id="selected-day-label">Tuesday</span>
+                  <img src="./assets/images/icon-dropdown.svg" class="dropdown-icon" alt="" aria-hidden="true">
+                </button>
+                <ul id="day-selector-menu" class="day-selector-menu hidden" role="listbox">
+                  <!-- Day options will be injected here -->
+                </ul>
+              </div>
+            </div>
+            <div class="hourly-list" id="hourly-forecast-list">
+              <!-- Hourly items will be injected here -->
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="loading-state hidden" id="loading-state">
+        <img src="./assets/images/icon-loading.svg" alt="" class="loading-icon rotating">
+        <p>Loading weather data...</p>
+      </div>
+
+      <div class="error-state hidden" id="error-state">
+        <img src="./assets/images/icon-error.svg" alt="" class="error-icon">
+        <h2 class="error-title">Oops! Something went wrong</h2>
+        <p class="error-message" id="error-message">We couldn't fetch the weather data. Please try again.</p>
+        <button id="retry-btn" class="retry-btn">
+          <img src="./assets/images/icon-retry.svg" alt="" aria-hidden="true">
+          Retry
+        </button>
+      </div>
+
+      <div class="empty-state hidden" id="empty-state">
+        <p>Search for a city to see the weather forecast.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
